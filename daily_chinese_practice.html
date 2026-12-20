@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>ฝึกศัพท์จีนประจำวัน • Daily Chinese Practice</title>
+<style>
+  :root {
+    --bg: #F7F5F2;
+    --card: #FFFFFF;
+    --navy: #233044;
+    --gold: #D9AE6A;
+    --ink: #1F2937;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --green: #16A34A;
+    --green-bg: #DCFCE7;
+    --green-border: #86EFAC;
+    --red: #DC2626;
+    --red-bg: #FEE2E2;
+    --red-border: #FCA5A5;
+    --blue: #2563EB;
+    --blue-bg: #EFF6FF;
+    --blue-border: #93C5FD;
+    --purple: #6D28D9;
+    --purple-bg: #EDE9FE;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 16px 12px 40px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Thai", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  }
+  .wrap {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .hero {
+    background: var(--navy);
+    color: #FFFFFF;
+    border-radius: 18px;
+    padding: 20px 20px 18px;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(35,48,68,0.12);
+  }
+  .eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .hero-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+  .hero h1 {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.25;
+  }
+  .level-badge {
+    display: inline-block;
+    border: 1.5px solid var(--gold);
+    color: #F5D99E;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(217,174,106,0.15);
+    white-space: nowrap;
+  }
+  .hero-sub {
+    margin: 8px 0 0;
+    font-size: 12.5px;
+    color: #CBD5E1;
+  }
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 14px 0 12px;
+  }
+  .tab-btn {
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 12px 10px;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #E5E7EB;
+    transition: transform 0.08s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .tab-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #E5E7EB; }
+  .tab-btn.active {
+    border-color: var(--blue);
+    background: var(--blue-bg);
+    color: #1E40AF;
+    box-shadow: 0 3px 0 #BFDBFE;
+  }
+  .progress-wrap {
+    background: #E5E7EB;
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22C55E, #16A34A);
+    border-radius: 999px;
+    transition: width 0.25s ease;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+  }
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+  }
+  .pill {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    background: #F3F4F6;
+    padding: 4px 10px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .tile {
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    border-radius: 14px;
+    padding: 12px 10px;
+    min-height: 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #E5E7EB;
+    transition: all 0.12s ease;
+    user-select: none;
+  }
+  .tile:active { transform: translateY(2px); box-shadow: 0 1px 0 #E5E7EB; }
+  .tile .hanzi { font-size: 24px; font-weight: 700; color: var(--navy); line-height: 1.15; }
+  .tile .sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+  .tile .meaning { font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+  .tile.selected {
+    border-color: var(--blue);
+    background: var(--blue-bg);
+    box-shadow: 0 3px 0 #93C5FD;
+  }
+  .tile.matched {
+    border-color: var(--green-border);
+    background: var(--green-bg);
+    color: #166534;
+    opacity: 0.72;
+    cursor: default;
+    box-shadow: none;
+  }
+  .tile.wrong {
+    border-color: var(--red-border);
+    background: var(--red-bg);
+    animation: shake 0.28s ease;
+  }
+  @keyframes shake {
+    0%,100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+  .q-box {
+    text-align: center;
+    background: #F8F6F1;
+    border: 1px solid #EAE5DA;
+    border-radius: 14px;
+    padding: 18px 14px;
+    margin-bottom: 14px;
+  }
+  .q-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+  .tag-core { background: var(--green-bg); color: #166534; }
+  .tag-drama { background: var(--purple-bg); color: var(--purple); }
+  .q-hanzi { font-size: 40px; font-weight: 700; color: var(--navy); line-height: 1.15; }
+  .q-pinyin { font-size: 15px; font-weight: 600; color: #B45309; margin-top: 6px; }
+  .speak-btn {
+    margin-top: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1.5px solid #BFDBFE;
+    background: #EFF6FF;
+    color: #1D4ED8;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .speak-btn:active { transform: scale(0.97); }
+  .choices {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .choice-btn {
+    width: 100%;
+    text-align: left;
+    border: 2px solid var(--border);
+    background: #FFFFFF;
+    color: var(--ink);
+    border-radius: 13px;
+    padding: 13px 14px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #E5E7EB;
+    transition: all 0.12s ease;
+  }
+  .choice-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #E5E7EB; }
+  .choice-btn.correct { border-color: var(--green); background: var(--green-bg); color: #166534; }
+  .choice-btn.wrong { border-color: var(--red); background: var(--red-bg); color: #991B1B; }
+  .feedback {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-size: 13.5px;
+    line-height: 1.5;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-bg); border: 1px solid var(--green-border); color: #14532D; }
+  .feedback.no { background: var(--red-bg); border: 1px solid var(--red-border); color: #7F1D1D; }
+  .primary-btn {
+    width: 100%;
+    margin-top: 12px;
+    border: none;
+    background: var(--navy);
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 16px;
+    border-radius: 13px;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #111827;
+  }
+  .primary-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 #111827; }
+  .done-box {
+    text-align: center;
+    padding: 18px 10px 8px;
+  }
+  .done-box .emoji { font-size: 40px; }
+  .done-box h3 { margin: 8px 0 4px; font-size: 20px; color: var(--navy); }
+  .done-box p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 16px;
+    line-height: 1.5;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Daily Chinese Practice • Web Game</div>
+    <div class="hero-row">
+      <h1 id="pageTitle">ฝึกศัพท์จีนวันนี้ (5 คำ)</h1>
+      <span class="level-badge" id="levelBadge">Duolingo 12.2 → 20</span>
+    </div>
+    <p class="hero-sub" id="subTitle">🎵 เพลง 不要哭 · ซีรีส์ อริรักลิขิตใจ (一笑随歌)</p>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" id="tabMatch" onclick="switchMode('match')">🧩 จับคู่คำศัพท์</button>
+    <button class="tab-btn" id="tabQuiz" onclick="switchMode('quiz')">🎯 เลือกตอบ (Quiz)</button>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <!-- MATCHING MODE -->
+  <section class="card" id="matchSection">
+    <div class="section-head">
+      <div class="section-title">แตะจับคู่ ตัวจีน กับ ความหมายไทย</div>
+      <div class="pill" id="matchCount">0 / 5</div>
+    </div>
+    <div class="match-grid" id="matchGrid">
+      <div class="col" id="leftCol"></div>
+      <div class="col" id="rightCol"></div>
+    </div>
+    <div class="done-box hidden" id="matchDone">
+      <div class="emoji">🎉</div>
+      <h3>จับคู่ครบทุกคำแล้ว!</h3>
+      <p id="matchStats">เยี่ยมมาก! ลองสลับไปโหมดเลือกตอบ (Quiz) เพื่อทบทวนอีกรอบ</p>
+      <button class="primary-btn" onclick="switchMode('quiz')">ไปทำโหมดเลือกตอบ (Quiz) →</button>
+      <button class="tab-btn" style="width:100%;margin-top:8px;" onclick="initMatch()">🔄 เล่นจับคู่ใหม่อีกรอบ</button>
+    </div>
+  </section>
+
+  <!-- QUIZ MODE -->
+  <section class="card hidden" id="quizSection">
+    <div class="section-head">
+      <div class="section-title">เลือกความหมายที่ถูกต้อง</div>
+      <div class="pill" id="quizCount">ข้อ 1 / 5</div>
+    </div>
+    <div id="quizBody">
+      <div class="q-box">
+        <div class="q-tag tag-core" id="qTag">Core</div>
+        <div class="q-hanzi" id="qHanzi">不要</div>
+        <div class="q-pinyin" id="qPinyin">búyào • ปู๋-เย่า</div>
+        <button class="speak-btn" onclick="speakCurrent()">🔊 ฟังเสียงอ่านจีน</button>
+      </div>
+      <div class="choices" id="choicesBox"></div>
+      <div class="feedback" id="quizFeedback"></div>
+      <button class="primary-btn hidden" id="nextBtn" onclick="nextQuestion()">ข้อถัดไป →</button>
+    </div>
+    <div class="done-box hidden" id="quizDone">
+      <div class="emoji">🏆</div>
+      <h3 id="quizScoreTitle">ได้ 5 / 5 คะแนน!</h3>
+      <p>ทบทวนศัพท์ครบทั้งชุดวันนี้แล้วครับ</p>
+      <button class="primary-btn" onclick="initQuiz()">🔄 ทำควิซใหม่อีกรอบ</button>
+      <button class="tab-btn" style="width:100%;margin-top:8px;" onclick="switchMode('match')">🧩 กลับไปโหมดจับคู่</button>
+    </div>
+  </section>
+
+  <p class="footer">
+    รองรับการส่งชุดคำศัพท์ประจำวันผ่าน URL (เช่น <code>#data=...</code>)<br>
+    เล่นได้ทันทีบน iPhone, iPad และคอมพิวเตอร์ ไม่ต้องติดตั้งแอปเพิ่ม
+  </p>
+</div>
+
+<script>
+const DEFAULT_DATA = {
+  title: "ฝึกศัพท์จีนวันนี้ (5 คำ)",
+  level: "Duolingo 12.2 → 20",
+  sub: "🎵 เพลง 不要哭 · ซีรีส์ อริรักลิขิตใจ (一笑随歌)",
+  words: [
+    { hanzi: "不要", pinyin: "búyào", thaiRead: "ปู๋-เย่า", meaning: "อย่า / ไม่เอา", cat: "core", example: "我不要冰 (หว่อ ปู๋-เย่า ปิง) — ฉันไม่ใส่น้ำแข็ง" },
+    { hanzi: "回家", pinyin: "huíjiā", thaiRead: "หุย-เจีย", meaning: "กลับบ้าน", cat: "core", example: "我要回家了 (หว่อ เย่า หุย-เจีย เลอ) — ฉันจะกลับบ้านแล้ว" },
+    { hanzi: "路", pinyin: "lù", thaiRead: "ลู่", meaning: "ถนน / ทาง", cat: "core", example: "这条路很近 (เจ้อ เถียว ลู่ เหิ่น จิ้น) — ทางนี้ใกล้มาก" },
+    { hanzi: "孤独", pinyin: "gūdú", thaiRead: "กู-ตู๋", meaning: "เดียวดาย / สันโดษ", cat: "drama", example: "不再孤独 (ปู๋ ไจ้ กู-ตู๋) — ไม่เดียวดายอีกต่อไป" },
+    { hanzi: "寻觅", pinyin: "xúnmì", thaiRead: "สวิน-มี่", meaning: "เสาะหา / ตามหา", cat: "drama", example: "一生寻觅 (อี้-เซิง สวิน-มี่) — เสาะหาชั่วชีวิต" }
+  ]
+};
+
+function decodeBase64UrlJson(str) {
+  let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+  while (b64.length % 4) b64 += '=';
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  const json = new TextDecoder('utf-8').decode(bytes);
+  return JSON.parse(json);
+}
+
+function loadPayload() {
+  try {
+    const hash = window.location.hash || '';
+    if (hash.startsWith('#data=')) {
+      const parsed = decodeBase64UrlJson(decodeURIComponent(hash.slice(6)));
+      if (parsed && Array.isArray(parsed.words) && parsed.words.length >= 2) return parsed;
+    }
+    const params = new URLSearchParams(window.location.search);
+    const d = params.get('d') || params.get('data');
+    if (d) {
+      const parsed = decodeBase64UrlJson(d);
+      if (parsed && Array.isArray(parsed.words) && parsed.words.length >= 2) return parsed;
+    }
+  } catch (e) {
+    console.warn('Could not parse URL vocab data, using default:', e);
+  }
+  return DEFAULT_DATA;
+}
+
+const DATA = loadPayload();
+const WORDS = DATA.words;
+
+document.getElementById('pageTitle').textContent = DATA.title || 'ฝึกศัพท์จีนวันนี้';
+document.getElementById('levelBadge').textContent = DATA.level || 'Duolingo';
+document.getElementById('subTitle').textContent = DATA.sub || '';
+document.title = (DATA.title || 'ฝึกศัพท์จีนวันนี้') + ' • Daily Chinese';
+
+function shuffle(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function speakChinese(text) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'zh-CN';
+    u.rate = 0.85;
+    window.speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
+let currentMode = 'match';
+function switchMode(mode) {
+  currentMode = mode;
+  document.getElementById('tabMatch').classList.toggle('active', mode === 'match');
+  document.getElementById('tabQuiz').classList.toggle('active', mode === 'quiz');
+  document.getElementById('matchSection').classList.toggle('hidden', mode !== 'match');
+  document.getElementById('quizSection').classList.toggle('hidden', mode !== 'quiz');
+  if (mode === 'match') initMatch();
+  else initQuiz();
+}
+
+// MATCHING GAME
+let selLeft = null;
+let selRight = null;
+let matchedCount = 0;
+let mistakes = 0;
+
+function initMatch() {
+  selLeft = null;
+  selRight = null;
+  matchedCount = 0;
+  mistakes = 0;
+  document.getElementById('matchDone').classList.add('hidden');
+  document.getElementById('matchGrid').classList.remove('hidden');
+  document.getElementById('matchCount').textContent = `0 / ${WORDS.length}`;
+  document.getElementById('progressBar').style.width = '0%';
+
+  const leftCol = document.getElementById('leftCol');
+  const rightCol = document.getElementById('rightCol');
+  leftCol.innerHTML = '';
+  rightCol.innerHTML = '';
+
+  shuffle(WORDS.map((w, idx) => ({ w, idx }))).forEach(({ w, idx }) => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'tile';
+    el.dataset.idx = idx;
+    el.innerHTML = `<div class="hanzi">${w.hanzi}</div><div class="sub">${w.pinyin} • ${w.thaiRead || ''}</div>`;
+    el.onclick = () => pickTile(el, 'left');
+    leftCol.appendChild(el);
+  });
+
+  shuffle(WORDS.map((w, idx) => ({ w, idx }))).forEach(({ w, idx }) => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.className = 'tile';
+    el.dataset.idx = idx;
+    el.innerHTML = `<div class="meaning">${w.meaning}</div>`;
+    el.onclick = () => pickTile(el, 'right');
+    rightCol.appendChild(el);
+  });
+}
+
+function pickTile(el, side) {
+  if (el.classList.contains('matched')) return;
+  if (side === 'left') {
+    speakChinese(WORDS[el.dataset.idx].hanzi);
+    if (selLeft) selLeft.classList.remove('selected');
+    selLeft = el;
+    el.classList.add('selected');
+  } else {
+    if (selRight) selRight.classList.remove('selected');
+    selRight = el;
+    el.classList.add('selected');
+  }
+  if (selLeft && selRight) {
+    const a = selLeft, b = selRight;
+    selLeft = null; selRight = null;
+    if (a.dataset.idx === b.dataset.idx) {
+      a.classList.remove('selected'); b.classList.remove('selected');
+      a.classList.add('matched'); b.classList.add('matched');
+      matchedCount++;
+      document.getElementById('matchCount').textContent = `${matchedCount} / ${WORDS.length}`;
+      document.getElementById('progressBar').style.width = `${Math.round((matchedCount / WORDS.length) * 100)}%`;
+      if (matchedCount === WORDS.length) {
+        setTimeout(() => {
+          document.getElementById('matchGrid').classList.add('hidden');
+          document.getElementById('matchDone').classList.remove('hidden');
+          document.getElementById('matchStats').textContent =
+            mistakes === 0
+              ? 'แม่นยำ 100% ไม่พลาดเลยสักคู่! ลองทำโหมดเลือกตอบต่อได้เลย'
+              : `จับคู่ครบทั้งหมดแล้ว (พลาด ${mistakes} ครั้ง) ลองทำโหมดเลือกตอบต่อได้เลย`;
+        }, 320);
+      }
+    } else {
+      mistakes++;
+      a.classList.remove('selected'); b.classList.remove('selected');
+      a.classList.add('wrong'); b.classList.add('wrong');
+      setTimeout(() => {
+        a.classList.remove('wrong');
+        b.classList.remove('wrong');
+      }, 360);
+    }
+  }
+}
+
+// QUIZ GAME
+let quizOrder = [];
+let qPos = 0;
+let qScore = 0;
+let qAnswered = false;
+
+function initQuiz() {
+  quizOrder = shuffle(WORDS.map((_, i) => i));
+  qPos = 0;
+  qScore = 0;
+  document.getElementById('quizDone').classList.add('hidden');
+  document.getElementById('quizBody').classList.remove('hidden');
+  renderQuestion();
+}
+
+function renderQuestion() {
+  qAnswered = false;
+  const idx = quizOrder[qPos];
+  const w = WORDS[idx];
+  document.getElementById('quizCount').textContent = `ข้อ ${qPos + 1} / ${WORDS.length}`;
+  document.getElementById('progressBar').style.width = `${Math.round((qPos / WORDS.length) * 100)}%`;
+
+  const tag = document.getElementById('qTag');
+  if (w.cat === 'drama') {
+    tag.textContent = '🎬 ศัพท์ซีรีส์';
+    tag.className = 'q-tag tag-drama';
+  } else {
+    tag.textContent = 'Core';
+    tag.className = 'q-tag tag-core';
+  }
+  document.getElementById('qHanzi').textContent = w.hanzi;
+  document.getElementById('qPinyin').textContent = `${w.pinyin}${w.thaiRead ? ' • ' + w.thaiRead : ''}`;
+
+  const fb = document.getElementById('quizFeedback');
+  fb.className = 'feedback';
+  fb.textContent = '';
+  document.getElementById('nextBtn').classList.add('hidden');
+
+  const distractors = shuffle(WORDS.filter((_, i) => i !== idx)).slice(0, 3);
+  const options = shuffle([w, ...distractors]);
+  const box = document.getElementById('choicesBox');
+  box.innerHTML = '';
+  options.forEach(opt => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'choice-btn';
+    btn.textContent = opt.meaning;
+    btn.onclick = () => selectAnswer(btn, opt.hanzi === w.hanzi, w);
+    box.appendChild(btn);
+  });
+}
+
+function speakCurrent() {
+  speakChinese(WORDS[quizOrder[qPos]].hanzi);
+}
+
+function selectAnswer(btn, isCorrect, word) {
+  if (qAnswered) return;
+  qAnswered = true;
+  const allBtns = document.querySelectorAll('#choicesBox .choice-btn');
+  allBtns.forEach(b => {
+    if (b.textContent === word.meaning) b.classList.add('correct');
+    b.disabled = true;
+  });
+  const fb = document.getElementById('quizFeedback');
+  if (isCorrect) {
+    qScore++;
+    fb.className = 'feedback show ok';
+    fb.innerHTML = `<b>ถูกต้อง!</b> ${word.hanzi} = ${word.meaning}` + (word.example ? `<br>ตัวอย่าง: ${word.example}` : '');
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'feedback show no';
+    fb.innerHTML = `<b>ยังไม่ใช่ครับ</b> คำตอบที่ถูกคือ <b>${word.meaning}</b>` + (word.example ? `<br>ตัวอย่าง: ${word.example}` : '');
+  }
+  const nb = document.getElementById('nextBtn');
+  nb.textContent = (qPos + 1 < WORDS.length) ? 'ข้อถัดไป →' : 'ดูสรุปคะแนน →';
+  nb.classList.remove('hidden');
+  document.getElementById('progressBar').style.width = `${Math.round(((qPos + 1) / WORDS.length) * 100)}%`;
+}
+
+function nextQuestion() {
+  qPos++;
+  if (qPos >= WORDS.length) {
+    document.getElementById('quizBody').classList.add('hidden');
+    document.getElementById('quizDone').classList.remove('hidden');
+    document.getElementById('quizScoreTitle').textContent = `ได้ ${qScore} / ${WORDS.length} คะแนน!`;
+    return;
+  }
+  renderQuestion();
+}
+
+initMatch();
+</script>
+</body>
+</html>
